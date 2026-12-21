@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI少女 MOD 怎么装怎么删：BepInEx 目录、HF Patch 和装完穿模黑屏的排查</title>
+<meta name="description" content="AI少女 MOD 怎么装怎么删：BepInEx 目录、HF Patch 和装完穿模黑屏的排查">
+<link rel="canonical" href="https://wailianbot1.github.io/xicms-cn/ai-shoujo-mod-zhuang-shan.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/xicms-cn/">资料笔记</a></p>
+<h1>AI少女 MOD 怎么装怎么删：BepInEx 目录、HF Patch 和装完穿模黑屏的排查</h1>
+<p>搜「ai少女mod怎么装」「ai少女mod怎么删」「ai少女 bepInEx」「ai少女 mod 黑屏」的人，通常想给 AI少女加服装、发型或画质插件，或者装完 MOD 后遇到穿模、黑屏、衣服不加载。下面按 MOD 类型、安装、删除和排查整理。</p>
+<h2>MOD 和 BepInEx</h2>
+<p>AI少女（AI Shoujo）是 ILLUSION（i社）2019 年发售的 PC 作品。它的 MOD 大多基于 BepInEx 插件框架运行。BepInEx 装好后，游戏目录里会出现 BepInEx 文件夹，插件 dll 一般放在 BepInEx/plugins，插件的设置文件一般在 BepInEx/config。没有 BepInEx，大多数插件不会被加载。</p>
+<h2>MOD 有哪几类</h2>
+<ul><li>服装、发型、配饰：数量最多，人物卡经常依赖这些。读卡后缺衣服、缺发型，多半是缺少这类 MOD。</li><li>画质插件：改善光照、阴影和画面效果，对显卡要求更高。</li><li>功能插件：调整镜头、界面或游戏内操作。</li><li>HF Patch：社区整合补丁，包含 BepInEx、常用插件和翻译，不含游戏本体。安装前确认它对应的游戏版本。</li></ul>
+<h2>怎么装</h2>
+<ol><li>确认 MOD 写明的游戏版本和你的一致。</li><li>备份游戏目录。</li><li>按 MOD 说明放进游戏目录，插件 dll 一般放在 BepInEx/plugins。</li><li>把游戏目录加入杀毒软件白名单，防止插件 DLL 被误删。</li><li>启动游戏检查效果，一次只加一个 MOD，方便出问题时定位。</li></ol>
+<h2>怎么删</h2>
+<p>在 BepInEx/plugins 里移除对应的 dll 即可。删除前先备份，如果其他 MOD 或人物卡依赖这个插件，删除后相关内容可能无法正常显示。</p>
+<h2>装完出问题</h2>
+<ul><li>穿模：多来自服装 MOD 与体型参数冲突，换用适配的服装，或者调整体型滑块。</li><li>衣服不加载：缺少人物卡用到的 MOD，或者 MOD 版本不对。</li><li>黑屏：先移除最近加的 MOD，确认路径是纯英文，显卡驱动较新。</li><li>游戏卡顿：画质插件和大量 MOD 对显卡要求更高，可以减少画质插件，或者降低画质。</li></ul>
+<h2>整合版要不要再装 MOD</h2>
+<p>整合版通常已经带常用插件，再叠加同类 MOD 容易冲突。先记下整合版自带了什么，再决定是否追加。</p>
+<h2>能不能跨作品使用</h2>
+<p>一般不能。MOD 和人物卡都按作品区分，HS2 等其他作品的 MOD 不能默认用在 AI少女里。</p>
+<h2>常见问题</h2>
+<ul><li>MOD 装多了会卡吗？会，画质插件和大量 MOD 对显卡要求更高，建议使用 RTX 系列显卡。</li><li>HF Patch 是什么？AI少女常见的社区整合补丁，包含 BepInEx、常用插件和翻译，不含游戏本体。</li><li>读人物卡后缺衣服怎么办？补装这张卡用到的服装或发型 MOD，并确认 MOD 版本和游戏版本一致。</li><li>插件设置在哪里改？一般在 BepInEx/config 里，修改前先备份。</li></ul>
+<h2>进一步排查：看日志、查重复和依赖</h2>
+<ul><li>看日志：启动一次游戏后打开 BepInEx/LogOutput.log，里面记录了加载的插件。某个插件加载失败时，日志里常有 Error 或 Exception 和插件名，按名字找到对应 dll，先移出再启动一次。</li><li>查重复 DLL：同一插件装了两个版本，或整合版自带的又手动装了一次，会重复加载。在 BepInEx/plugins 里找同名或功能相同的 dll，只保留和游戏版本对应的一个。</li><li>查依赖缺失：有些服装、发型 MOD 需要前置插件，缺了它，对应内容不会出现。按 MOD 说明补齐前置，再重新读卡。</li><li>查 abdata 覆盖：服装、发型资源常放在 abdata 下，多个 MOD 带同名文件时，后放的会覆盖先放的，可能出现内容不见或显示错乱。遇到同名文件先备份，再决定保留哪一个。</li></ul>
+<h2>有没有手机版</h2>
+<p>没有。AI少女是 PC 游戏，仅支持 PC（Windows），没有手机版，也没有安卓版。手机浏览器可以打开网页，但游戏本身要在 Windows 电脑上运行。</p>
+<h2>说明</h2>
+<p>本文是个人整理的资料笔记，与 ILLUSION、ILLGAMES 无隶属关系，不提供第三方下载链接。</p>
+<p>MOD 分类、安装和排查的完整说明在这一页：<a href="https://xicms.cn/ai-shoujo/mod/?utm_source=github">AI少女 MOD 怎么装</a>。想找入口的，从这里进：<a href="https://illusiong.com/?utm_source=github">illusion|i社中国</a>。</p>
+</body>
+</html>
