@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HoneyCome 人物卡和 MOD 怎么用：放置目录、读取方法、缺衣服排查和版本对应</title>
+<meta name="description" content="HoneyCome 人物卡和 MOD 怎么用：放置目录、读取方法、缺衣服排查和版本对应">
+<link rel="canonical" href="https://wailianbot1.github.io/xicms-cn/honeycome-renwuka-mod.html">
+<meta name="robots" content="index, follow">
+<style>body{margin:0 auto;max-width:820px;padding:16px;background:#f6f8fb;color:#222;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75}a{color:#1f5fbf}</style>
+</head>
+<body>
+<p><a href="https://wailianbot1.github.io/xicms-cn/">资料笔记</a></p>
+<h1>HoneyCome 人物卡和 MOD 怎么用：放置目录、读取方法、缺衣服排查和版本对应</h1>
+<p>搜「honeycome 人物卡」「ハニカム 角色卡」「honeycome mod 怎么装」「honeycome 读卡缺衣服」的人，通常已经装好了 HoneyCome，想读取别人分享的角色，或者给游戏加服装、发型 MOD，但不清楚文件该放在哪里。下面按目录、读取步骤、MOD 安装和常见问题整理。</p>
+<h2>HoneyCome 简介</h2>
+<p>HoneyCome（日文名 ハニカム）是 ILLGAMES 在 2023 年 9 月发售的作品，玩法以角色创作为核心。它的人物卡和 MOD 用法与 Honey Select 2 相近，熟悉 HS2 的玩家上手会比较快，但文件不能默认在两个游戏之间通用。</p>
+<h2>版本要先确认</h2>
+<ul><li>ILLGAMES 版：2023-09-01 发售。</li><li>Steam 版：2023-09-07 发售，名为 HoneyCome come come party。</li><li>追加数据《ハニカム ドルチェ》：2023-12-22 发售。</li></ul>
+<p>两个发行版本是独立规格，数据不互通。人物卡、MOD、插件和汉化补丁都要对应自己安装的版本。版本不一致时，常见结果是 MOD 不加载、插件报错或读取异常。</p>
+<h2>人物卡是什么</h2>
+<p>人物卡是一张 PNG 图片，角色数据嵌在图片里，打开可以看到缩略图。因为数据在图片里，不要用图片编辑软件另存，也不要让传输工具压缩图片，否则角色数据可能丢失。</p>
+<h2>人物卡放置目录</h2>
+<p>人物卡一般放在游戏目录的 UserData/chara 下，女性角色卡放在 female，男性角色卡放在对应的男性目录，具体以游戏内说明为准。放错目录或性别时，读取列表里可能找不到这张卡。</p>
+<h2>读取步骤</h2>
+<ol><li>压缩包里的人物卡先解压，确认是 PNG 文件。</li><li>把人物卡复制到对应的角色目录。</li><li>启动游戏，进入角色编辑器，打开读取列表。</li><li>选择人物卡缩略图读取。</li><li>读取后保存角色。</li><li>如果游戏已经打开，重启后再查看列表。</li></ol>
+<h2>读卡后缺衣服或缺发型</h2>
+<p>人物卡会记录角色用到的服装、发型 MOD，但不会附带这些文件。读取后某个部位缺失，通常是本机没有对应 MOD。按人物卡说明补装对应 MOD，再重新读取。补装时注意 MOD 对应的游戏版本。</p>
+<h2>MOD 和插件怎么装</h2>
+<ul><li>插件一般依赖 BepInEx 框架，放在 BepInEx/plugins。</li><li>服装、发型等资源 MOD 一般是 zipmod 文件，放在 mods 文件夹，不需要解压。</li><li>安装前备份游戏目录，或者至少备份 BepInEx 和 mods 文件夹。</li><li>一次只加一个 MOD，启动游戏检查效果。</li><li>出问题时，查看 BepInEx 日志，移走最近安装的 MOD 再测试。</li></ul>
+<h2>删除 MOD</h2>
+<p>从对应目录移走 MOD 文件即可。如果角色用到了被删除的服装或发型，读取时对应部位可能缺失，换回原来的 MOD 或改用默认服装。</p>
+<h2>汉化</h2>
+<p>HoneyCome 以日文为主。想用中文界面，一般安装社区汉化补丁，补丁版本要和游戏版本对应。装完仍是日文或出现乱码时，检查补丁位置和字体。</p>
+<h2>常见问题</h2>
+<ul><li>HoneyCome 的人物卡能在 HS2 里用吗？不能默认通用，要先测试。</li><li>zipmod 要解压吗？不要，直接放进 mods 文件夹。</li><li>人物卡读取列表里找不到怎么办？检查目录、性别和文件后缀，重启游戏后再看。</li><li>Steam 版能用 ILLGAMES 版的 MOD 吗？不一定，先确认 MOD 说明里支持的版本。</li><li>游戏路径有中文会怎样？可能导致启动失败或插件读取失败，建议改成纯英文路径。</li></ul>
+<h2>有没有手机版</h2>
+<p>没有。HoneyCome 是 PC 游戏，仅支持 PC（Windows），没有手机版，也没有安卓版。手机浏览器可以打开网页，但游戏本身要在 Windows 电脑上运行。</p>
+<h2>说明</h2>
+<p>本文是个人整理的资料笔记，与 ILLUSION、ILLGAMES 无隶属关系，不提供第三方下载链接。</p>
+<p>版本区别、人物卡目录和 MOD 用法的完整说明在这一页：<a href="https://xicms.cn/honeycome/?utm_source=github">HoneyCome 资料页</a>。想找入口的，从这里进：<a href="https://illusiong.com/?utm_source=github">illusion|i社中国</a>。</p>
+</body>
+</html>
